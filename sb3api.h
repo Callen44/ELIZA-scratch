@@ -1,6 +1,3 @@
-#ifdef __cplusplus
-extern "C" {
-#endif
 // Meta
 // Force scratch to render a frame. Internally this uses change volume
 // by 0 to force a frame to be rendered in run without screen refresh
@@ -32,9 +29,3 @@ int SB3_ask_str_unsafe(const char *output, const char *input);
 
 // Returns the days since 2000 in UTC time
 double SB3_days_since_2000();
-
-#ifdef __cplusplus
-int main();
-
-}
-#endif
