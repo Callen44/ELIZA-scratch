@@ -5,17 +5,26 @@
 // This is in the public domain under MIT license
 
 #include <stdbool.h>
-#include <stdio.h>
+#include "sb3api.h"
 #include <string.h>
 #include <ctype.h>
+
+// reimplement stdio functions, it's just easier not to use stdio until the stdlib is more stable
+int puts(const char *s) {
+    static int c = 1;
+    SB3_say_str(s);
+    SB3_wait_no_render(1.4);
+    SB3_say_dbl((double)c++);
+    return 1;
+}
 
 
 /* CONFIGURATION
  ****************/
 
-#define MAX_INPUT_BUFFER_SIZE 80
-#define MAX_REMEMBERED_LINES_COUNT 100
-#define MAX_TOKEN_SIZE 80
+#define MAX_INPUT_BUFFER_SIZE 20
+#define MAX_REMEMBERED_LINES_COUNT 20
+#define MAX_TOKEN_SIZE 20
 
 const int SHORT_ANSWER_LENGTH = 11;
 const int VERY_SHORT_ANSWER_LENGTH = 3;
@@ -162,7 +171,9 @@ void respond(char *input) {
     if (strlen(input) < VERY_SHORT_ANSWER_LENGTH)  { // short answer
         const char *remembered = get_old_remembered_line();
         if (remembered) {
-            printf("You just said: %s", remembered);
+            char fullStr[1000] = "You just said: ";
+            strncat(fullStr, remembered, 1000);
+            puts(fullStr);
             puts("Tell me more.");
         }
         else {
@@ -200,16 +211,17 @@ void respond(char *input) {
     }
 }
 
-int main(int argc, char **argv) {
+int main() {
     char input_buffer[MAX_INPUT_BUFFER_SIZE];
     print_generic_response();
     for (;;) {
-        printf(": ");
-        fgets(input_buffer, sizeof(input_buffer), stdin);
-        if (strnstr(input_buffer, "bye", MAX_INPUT_BUFFER_SIZE) == input_buffer) {
+        SB3_ask_str(input_buffer, "Type a Response", sizeof(input_buffer));
+        if (strstr(input_buffer, "bye") == input_buffer) {
             puts("Your bill will be mailed to you.");
             break;
         }
         respond(input_buffer);
     }
+
+    return 1;
 }
