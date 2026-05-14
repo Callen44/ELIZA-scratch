@@ -38,7 +38,7 @@ void print_generic_response() {
     static const char *responses[] = {
         "How are you this beautiful day?",
         "Did you have a happy childhood?",
-        "Did you hate your father?",
+        "How was your father?",
         "Did you have a good friend?",
         "Did you like your friend?",
         "What do you think about your friendship?",
@@ -205,7 +205,7 @@ void respond(char *input) {
     
     // comment of last resort
     if (strlen(input) > SHORT_ANSWER_LENGTH) {
-        puts("It's seem intersting, tell me more ...");
+        puts("It seems intersting, tell me more ...");
     } else {
         puts("Tell me more ...");
     }
